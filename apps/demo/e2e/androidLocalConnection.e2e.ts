@@ -188,7 +188,8 @@ async function askOverTheConnection(page: Page, release: () => void): Promise<vo
 
 // The app's landing in another page of the browser, as its Custom Tab over the app: the site's home page takes the
 // session with the code and returns to the page the visitor started on, which proves it and gives the app the
-// site's binding, then the app closes that socket and the Custom Tab. The requests the test reads after it are the tab's.
+// site's binding, then the app closes that socket and the Custom Tab. The requests the test reads after it are the
+// tab's.
 async function land(page: Page, app: PlayedTensorPassApp): Promise<void> {
   const landed = await page.context().newPage();
   await landed.goto(app.landing ?? '');
